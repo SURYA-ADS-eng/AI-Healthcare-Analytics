@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environments
+.venv/
+venv/
+Lib/
+Scripts/
+Include/
+pyvenv.cfg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# OS
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Environment variables
+.env
+
+# Python cache
+*.pkl
+*.log
