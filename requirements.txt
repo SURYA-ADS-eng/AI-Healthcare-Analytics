@@ -1,0 +1,13 @@
+(streamlit==1.58.0)
+pandas==3.0.5
+numpy==2.5.2
+scikit-learn
+scikit-fuzzy
+pyarrow==25.0.1
+rpds-py==2026.6.3
+altair==6.2.2
+pydeck==0.9.3
+
+# Optional / dev
+wheel
+setuptools

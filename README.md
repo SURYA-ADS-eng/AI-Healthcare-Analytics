@@ -196,3 +196,124 @@ Portfolio: https://surya-ads.vercel.app
 ---
 
 ## ⭐ If you found this project useful, please consider giving it a Star!
+=======
+# AI Healthcare Analytics
+
+Compact demo app that exposes ML-driven prediction modules (Heart, Diabetes,
+Kidney, Parkinsons) and supporting dashboards for model performance and data
+insights. Built with Streamlit.
+
+## Features
+
+- Multi-page Streamlit UI with separate prediction pages for each disease
+- Dataset previews and simple data-insights views
+- Model performance viewer (loads CSV reports)
+- Pretrained models included in `models/` (pickle/joblib)
+
+## Quickstart
+
+1. Create and activate the virtual environment (Windows PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+2. Install dependencies:
+
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+3. Run the app:
+
+```powershell
+streamlit run app/Home.py
+```
+
+Open the app in your browser (default http://localhost:8501) and use the
+sidebar or top-level pages:
+
+- Home: [Home](http://localhost:8501/)
+- Heart Disease: [Heart Disease](http://localhost:8501/Heart_Disease)
+- Diabetes: [Diabetes](http://localhost:8501/Diabetes)
+- Kidney Disease: [Kidney Disease](http://localhost:8501/Kidney_Disease)
+- Parkinsons: [Parkinsons](http://localhost:8501/Parkinsons)
+- Model Performance: [Model Performance](http://localhost:8501/Model_Performance)
+- Data Insights: [Data Insights](http://localhost:8501/Data_Insights)
+- About: [About](http://localhost:8501/About)
+
+## Models
+
+Pretrained models reside in the `models/` folder alongside feature-order
+metadata (`*_features.pkl`). The app pages load these files to run
+predictions. To replace a model, save a scikit-learn estimator using
+`joblib.dump(model, 'models/<name>_model.pkl')` and export the feature order
+using pickle.
+
+## Troubleshooting
+
+- Import errors for compiled libs (numpy, pyarrow, rpds) indicate a wheel
+	mismatch for your Python version — reinstall the packages inside the
+	activated `.venv` (e.g., `pip install --force-reinstall numpy pyarrow`).
+- If Streamlit raises `StreamlitDuplicateElementId`, ensure widgets have
+	unique `key=` values or avoid duplicate widget creation (fixed in pages).
+
+## Next steps
+
+- Wire additional models, improve input validation, or add visualizations.
+
+## Screenshots
+
+Add example screenshots to help users understand the UI. Save images under
+`screenshots/` or `app/assets/` and embed them like this:
+
+```markdown
+![Home view](screenshots/home.png)
+![Heart prediction](screenshots/heart_prediction.png)
+```
+
+Suggested screenshots to capture:
+- Home / dashboard
+- Each disease prediction page with filled inputs and results
+- Model Performance chart
+
+## Deployment
+
+Two simple deployment options are provided below.
+
+1) Streamlit Cloud (recommended for quick sharing)
+
+- Push your repository to GitHub. In Streamlit Cloud, create a new app
+	and point the `Main file` to `app/Home.py` and the branch to deploy.
+- Ensure `requirements.txt` is present in the repo root so Streamlit Cloud
+	installs dependencies automatically.
+
+2) Docker (portable)
+
+Create a `Dockerfile` in the repo root such as:
+
+```dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY . /app
+RUN pip install --upgrade pip && pip install -r requirements.txt
+EXPOSE 8501
+CMD ["streamlit", "run", "app/Home.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+```
+
+Build and run:
+
+```bash
+docker build -t ai-healthcare-analytics:latest .
+docker run -p 8501:8501 ai-healthcare-analytics:latest
+```
+
+Notes:
+- For production, add environment variable handling for secrets and consider
+	using a proper VM or container service with HTTPS.
+- If deploying to other hosts (Heroku, Azure), use the appropriate start
+	command (e.g., `streamlit run app/Home.py --server.port $PORT`).
+
+

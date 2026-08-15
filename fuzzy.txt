@@ -1,0 +1,13 @@
+OLD APPROACH:
+Patient Input → ML Model → Score (0.0-1.0) → Display as %
+
+NEW APPROACH (Fuzzy Logic):
+Patient Input → ML Model → Score (0.0-1.0) 
+              ↓
+         Fuzzy Logic Layer
+         ├─ Convert score to fuzzy sets (Low, Medium, High, Very High)
+         ├─ Apply fuzzy membership functions
+         ├─ Generate linguistic output
+         └─ Provide interpretable recommendations
+         ↓
+      Display with Fuzzy Risk Level + Confidence
